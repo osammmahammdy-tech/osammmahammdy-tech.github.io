@@ -13,7 +13,7 @@
 <body>
 <div id="root"></div>
 <script type="module">
-const get = async (n) => (await fetch(n)).text();
+const get = async (n) => (await (await fetch(n)).text()).replace(/\n$/, '');
 const cssParts = ["c1.txt", "c2.txt", "c3.txt", "m1.txt"];
 const jsParts = ["j1.txt", "j2.txt", "j3.txt", "j4.txt", "j5.txt", "j6.txt"];
 const [css, js] = await Promise.all([
